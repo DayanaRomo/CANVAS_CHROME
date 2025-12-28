@@ -1,0 +1,30 @@
+{
+   "background": {
+      "service_worker": "background.js"
+   },
+   "content_scripts": [ {
+      "css": [ "style.css" ],
+      "js": [ "jquery-3.2.1.min.js", "jquery-ui.min.js", "observer.js", "myScript.js" ],
+      "matches": [ "https://*/courses/*/quizzes/*/edit", "https://*/courses/*/question_banks/*" ],
+      "run_at": "document_idle"
+   } ],
+   "content_security_policy": {
+      "sandbox": "sandbox allow-scripts; script-src 'self' 'unsafe-eval'; object-src 'self'"
+   },
+   "description": "Canvas Quiz Maker +",
+   "icons": {
+      "128": "icon128.png",
+      "16": "icon16.png",
+      "48": "icon48.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAu3Jg2+Q7FM6dCDcfSAr0KTPij5C89aj6i599GeXR/JxYCHAQnhbmr+cp+zYzPFp2He+PIYnsNiZGleaZgs6IajY+ZGvoSNUTUSva4LIcAwzfgEdIqcIr8Y8fhYt+d6CSIjkcxqqJnPQqTEeaBn59TjF/aCjt5MPTUiMfJpbphm3MPLSJp6fwu7U+nimud9H1OMFLH5UszjdUlkpA5SZGBIcxPOd0/MVKU5Bz2W4BMhzJhsotDnNAbdjbzQd/czm1V23VNVjN8X25k0QZIx3jW1EYTrFiTZSK2Q+8gH4QTf7EIXfl89Tdo/fWDKFrNFPF0o14OBcYk7dTJYOvL018qwIDAQAB",
+   "manifest_version": 3,
+   "name": "Canvas Quiz+",
+   "permissions": [ "activeTab" ],
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "0.0.50",
+   "web_accessible_resources": [ {
+      "matches": [ "\u003Call_urls>" ],
+      "resources": [ "script_inject.js", "help.html", "update005.html", "images/*" ]
+   } ]
+}
